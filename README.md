@@ -1,44 +1,39 @@
 # Web Spider
 
-## Overview
-This PHP-based web spider is designed to systematically crawl websites, extract information, and perform content searches. The project includes a simple user interface for entering seed URLs and adheres to ethical crawling guidelines. Optional features such as depth control, concurrency, and advanced search capabilities are provided for enhanced functionality.
+I built this PHP project to explore how a crawler moves from a starting URL to a queue of links. The form, request handler and crawler are small enough to read together.
 
-## Features
-- **URL Queue:** Maintain a queue of URLs to be crawled, starting with a seed URL.
-- **Crawling:** Send HTTP requests to URLs, retrieve HTML content, and save it.
-- **HTML Parsing:** Extract relevant information from crawled pages using PHP's DOMDocument.
-- **URL Extraction:** Extract hyperlinks from crawled HTML and add them to the URL queue.
-- **Depth Limit:** Set a depth limit to control spider's crawling depth.
-- **Output:** Display/log extracted information like title, meta description, etc.
-- **Content Search Module:** Search for a specified string within crawled content.
-- **Robots.txt Compliance:** Respect rules specified in the robots.txt file of the website.
-- **Error Handling:** Implement error handling for fetching, parsing, and other issues.
-- **Bonus (Attempted):**
-  - **Concurrency:** Explore and implement concurrency for improved performance.
-  - **Filtering:** Exclude certain URLs from crawling based on specific criteria.
-  - **Persistent Storage:** Store crawled data persistently, e.g., in a local database.
-  - **Advanced Search Features:** Extend search module with advanced features.
+<a name="features"></a><a name="overview"></a>
 
-## Usage
-1. Clone the repository: `git clone https://github.com/Me-AU/web-crawler.git`
-2. Navigate to the project directory: `cd web-crawler`
-3. Open `index.html` in a web browser and enter the seed URL.
-4. Click "Start Crawling" to initiate the spider.
+## Follow a request
 
-## Technologies Used
-- PHP
-- HTML
-- JavaScript (AJAX)
-- DOMDocument
-- cURL (intended for advanced HTTP requests)
+1. [The form](index.html) posts a seed URL to [the PHP handler](crawl.php).
+2. The handler creates a [WebSpider](WebSpider.php) and starts its queue.
+3. The class contains a multi-cURL loop, a basic robots.txt check and DOM parsing for links.
 
-## Notes
-- Ensure responsible crawling: respect website rules and policies, avoid overloading servers.
-- Test thoroughly before deploying on any website.
-- Feel free to customize and extend the code based on your requirements.
+<a name="usage"></a><a name="technologies-used"></a>
 
-## Contributors
-- [Ahsan Ullah](https://github.com/Me-AU)
+## Local setup
+
+Use PHP with the cURL and DOM extensions. From the repository root run
+
+```sh
+php -S 127.0.0.1:8000
+```
+
+Open [the local form](http://127.0.0.1:8000/index.html). This starts the interface only. Use a development machine and keep this exercise local.
+
+<a name="notes"></a>
+
+## Implementation status
+
+The crawl loop reads a concurrency limit that the class never initializes. The queue may therefore fail to advance. The depth counter is shared across the run, and relative links lack a base URL at the point where they are added. The robots.txt parser handles only a small subset of the format. I would address those issues and add fixture tests before using this code for a collection job.
+
+For a working example of extraction and comparison using local HTML, see [Pricegram](https://github.com/Me-AU/pricegram-crawler).
+
+<a name="contributors"></a>
+
+[Syed Ahsan Ullah Tanweer](https://github.com/Me-AU)
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+[MIT](LICENSE)
