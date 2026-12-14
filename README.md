@@ -1,6 +1,6 @@
 # Web Spider
 
-My early PHP exploration of web crawling started with a form and a queue. Following a URL through those two pieces shows where a basic crawler has to deal with relative links, repeated visits and requests that never finish. The implementation is unfinished. I’ve documented the gaps below.
+I built this early PHP prototype to follow a URL from an HTML form into a crawl queue. It includes a multi-cURL loop and DOM parsing. The traversal loop is unfinished, and the walkthrough identifies where it stops.
 
 <a name="features"></a><a name="overview"></a>
 
