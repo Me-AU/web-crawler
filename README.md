@@ -1,6 +1,6 @@
 # Web Spider
 
-I built this early PHP prototype to follow a URL from an HTML form into a crawl queue. It includes a multi-cURL loop and DOM parsing. The traversal loop is unfinished, and the walkthrough identifies where it stops.
+I built this early PHP prototype to follow a URL from an HTML form into a crawl queue. It includes a multi-cURL loop and DOM parsing. The traversal is unfinished. The class never sets the limit that tells the loop how many requests can leave the queue at once.
 
 <a name="features"></a><a name="overview"></a>
 
@@ -26,7 +26,7 @@ Open [the local form](http://127.0.0.1:8000/index.html). This starts the interfa
 
 ## Implementation status
 
-The crawl loop reads a concurrency limit that the class never initializes. The queue may therefore fail to advance. The depth counter is shared across the run, and relative links lack a base URL at the point where they are added. The robots.txt parser handles only a small subset of the format. I would address those issues and add fixture tests before using this code for a collection job.
+The missing concurrency limit can leave queued requests waiting indefinitely. The depth counter is shared across the run, and relative links lack a base URL at the point where they are added. The robots.txt parser handles only a small subset of the format. I would address those issues and add fixture tests before using this unfinished prototype for a collection job.
 
 For a working example of extraction and comparison using local HTML, see [Pricegram](https://github.com/Me-AU/pricegram-crawler).
 
