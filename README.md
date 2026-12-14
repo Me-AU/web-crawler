@@ -1,6 +1,6 @@
 # Web Spider
 
-I built this PHP project to explore how a crawler moves from a starting URL to a queue of links. The form, request handler and crawler are small enough to read together.
+My early PHP exploration of web crawling started with a form and a queue. Following a URL through those two pieces shows where a basic crawler has to deal with relative links, repeated visits and requests that never finish. The implementation is unfinished. I’ve documented the gaps below.
 
 <a name="features"></a><a name="overview"></a>
 
