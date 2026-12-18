@@ -1,6 +1,6 @@
 # Web Spider
 
-I built this early PHP prototype to follow a URL from an HTML form into a crawl queue. It includes a multi-cURL loop and DOM parsing. The traversal is unfinished. The class never sets the limit that tells the loop how many requests can leave the queue at once.
+This early PHP exercise follows one seed URL from an HTML form into a multi-cURL queue. I added DOM parsing and a traversal loop, but left the concurrency limit unset. That missing value is where the walkthrough stops.
 
 <a name="features"></a><a name="overview"></a>
 
