@@ -1,6 +1,6 @@
 # Web Spider
 
-I built this PHP prototype to follow a URL from a browser form into a multi-cURL queue, then extract links from the returned HTML with the DOM extension. This is an unfinished exercise. The setup below lets you inspect the interface and follow a request through the source.
+I built this early PHP prototype to explore how a crawler can fetch several pages concurrently and discover the next URLs in the returned HTML. The crawl loop is unfinished. You can inspect the form locally and trace the request through the multi-cURL queue and DOM parser in the source.
 
 <a name="features"></a><a name="overview"></a>
 
