@@ -1,6 +1,6 @@
 # Web Spider
 
-This early PHP exercise follows one seed URL from an HTML form into a multi-cURL queue. I added DOM parsing and a traversal loop, but left the concurrency limit unset. That missing value is where the walkthrough stops.
+I built this PHP prototype to follow a URL from a browser form into a multi-cURL queue, then extract links from the returned HTML with the DOM extension. This is an unfinished exercise. The setup below lets you inspect the interface and follow a request through the source.
 
 <a name="features"></a><a name="overview"></a>
 
