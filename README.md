@@ -1,8 +1,6 @@
-# Web Spider · A concurrent PHP crawler prototype
+# Web Spider
 
-<a name="web-spider"></a>
-
-In this early PHP project, I built a browser form, a queue for concurrent multi-cURL requests and a DOM parser for discovering links. Follow one URL from submission into the queue. The crawl loop remains unfinished.
+I built this early PHP prototype to explore how a crawler can fetch several pages concurrently and discover the next URLs in the returned HTML. The crawl loop is unfinished. You can inspect the form locally and trace the request through the multi-cURL queue and DOM parser in the source.
 
 <a name="features"></a><a name="overview"></a>
 
